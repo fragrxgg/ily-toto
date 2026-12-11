@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Per te ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .step {
+            position: absolute;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(.9);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .step.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        button {
+            margin: 30px;
+            font-size: 1.6rem;
+            padding: 18px 48px;
+            border: 2px solid #c98a0e;
+            border-radius: 50px;
+            background: linear-gradient(180deg, #ffd65c 0%, #f5b31f 45%, #d98e0b 100%);
+            color: #5a3200;
+            font-weight: 700;
+            text-shadow: 0 1px 0 #ffe9a8;
+            cursor: pointer;
+            /* box-shadow:
+                inset 0 4px 8px #fff3c4aa,
+                inset 0 -6px 10px #a8650599,
+                0 0 30px #f5b31f88; */
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.08);
+                /* box-shadow:
+                    inset 0 4px 8px #fff3c4aa,
+                    inset 0 -6px 10px #a8650599,
+                    0 0 50px #f5b31fcc; */
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            background: linear-gradient(90deg, #ffd1e8, #c9a7ff, #9ad8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px #c9a7ff55;
+        }
+
+        p.sub {
+            margin-top: 16px;
+            font-size: 1.2rem;
+            opacity: .8;
+        }
+
+        .hint {
+            margin-top: 40px;
+            font-size: .9rem;
+            opacity: .5;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .15;
+            }
+        }
+
+        img {
+            max-width: min(90vw, 420px);
+            border-radius: 20px;
+            box-shadow: 0 0 40px #a66bff88;
+        }
+
+        .fallback {
+            font-size: 6rem;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="stars"></canvas>
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+        <button onclick="goTo(2)">Ehi Toto, Cliccami!</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2" onclick="goTo(3)" style="cursor:pointer">
+        <h1>Volevo dirti che...</h1>
+        <p class="sub">✨ ✨ ✨</p>
+        <p class="hint">tocca per continuare</p>
+    </div>
+
+    <!-- STEP 3: metti la tua gif in GIF qui sotto -->
+    <div class="step" id="step3">
+        <img id="gif" alt="gif" onerror="this.outerHTML='<div class=fallback>💖</div>'">
+        <div></div>
+        <p class="sub">Sto sulla luna per te❤️</p>
+        <div></div>
+        <button onclick="goTo(4)">E poi...</button>
+    </div>
+
+    <div class="step" id="step4">
+        <img id="gif2" alt="gif" onerror="this.outerHTML='<div class=fallback>💖</div>'">
+        <div></div>
+        <p class="sub">Che sei ciò che muove le stelle nel mio cielo, che mi fa vedere oltre la punta del mio naso.
+            Che non mi fai sentire mai solo e che sento il tuo pensiero sempre così vivo e così vicino.
+        </p>
+        <div></div>
+        <button onclick="goTo(5)">E poi...</button>
+    </div>
+
+    <div class="step" id="step5">
+        <div></div>
+        <p class="sub">Che sei davvero una brava persona e hai una purezza d'animo che non avevo mai incontrato
+            prima...(non cambiare mai, toto!)
+        </p>
+        <div></div>
+        <button onclick="goTo(6)">E poi...</button>
+    </div>
+
+    <div class="step" id="step6">
+        <div></div>
+        <p class="sub">Ti amo tanto tanto tanto!
+        </p>
+        <div></div>
+        <button onclick="goTo(7)">TANTO TU????</button>
+    </div>
+
+    <div class="step" id="step7">
+        <div></div>
+
+        <img id="gif3" alt="gif" onerror="this.outerHTML='<div class=fallback>💖</div>'">
+        <div></div>
+    </div>
+
+
+    <script>
+        // 👉 Cambia qui: un file locale (es. "mia.gif" nella stessa cartella) o un link diretto a una .gif
+        const GIF = "giphy.gif";
+        document.getElementById("gif").src = GIF;
+
+        const GIF2 = "pooh.gif";
+        document.getElementById("gif2").src = GIF2;
+
+
+        const GIF3 = "nasino.webp";
+        document.getElementById("gif3").src = GIF3;
+
+        function goTo(n) {
+            document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+            document.getElementById("step" + n).classList.add("active");
+        }
+
+        // Cielo stellato animato
+        const c = document.getElementById("stars"), ctx = c.getContext("2d");
+        let stars = [];
+        function resize() {
+            c.width = innerWidth; c.height = innerHeight;
+            stars = Array.from({ length: 250 }, () => ({
+                x: Math.random() * c.width, y: Math.random() * c.height,
+                r: Math.random() * 1.6 + .2, a: Math.random(), d: (Math.random() * .02) + .005,
+                v: Math.random() * .15 + .02
+            }));
+        }
+        function draw() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            for (const s of stars) {
+                s.a += s.d; if (s.a > 1 || s.a < 0) s.d *= -1;
+                s.y -= s.v; if (s.y < 0) s.y = c.height;
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${Math.abs(s.a)})`; ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+        addEventListener("resize", resize); resize(); draw();
+    </script>
+</body>
